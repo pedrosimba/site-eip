@@ -36,8 +36,9 @@ test('V4 — badge « En ligne » (même classe que « Démo en ligne »)', () =
   assert.ok(carte().includes('<span class="badge en-ligne">En ligne</span>'), 'virées : badge');
 });
 
+// 25/12/2026 — ajout de ?depuis=eip (bouton Retour à l'accueil EIP), accord du pilote
 test('V5 — bouton « Ouvrir l\'appli » vers https://eipdecision.be/virees/', () => {
-  assert.ok(carte().includes('<a class="bouton plein petit" href="https://eipdecision.be/virees/">Ouvrir l\'appli</a>'), 'virées : bouton');
+  assert.ok(carte().includes('<a class="bouton plein petit" href="https://eipdecision.be/virees/?depuis=eip">Ouvrir l\'appli</a>'), 'virées : bouton');
 });
 
 // 24/11/2026 : cartes classées de la plus récente à la plus ancienne (décision de Pierre, accord du pilote).

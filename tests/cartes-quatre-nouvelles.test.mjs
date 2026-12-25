@@ -50,11 +50,12 @@ test('N2 — titre, badge En ligne, marché et texte exacts', () => {
   }
 });
 
+// 25/12/2026 — ajout de ?depuis=eip (bouton Retour à l'accueil EIP), accord du pilote
 test('N3 — bouton « Ouvrir l\'appli » et lien du visuel identique au bouton', () => {
   for (const n of NOUVELLES) {
     const c = carte(n.titre);
-    assert.ok(c.includes(`<a class="bouton plein petit" href="${n.lien}">Ouvrir l'appli</a>`), `${n.titre} : bouton « Ouvrir l'appli » vers ${n.lien} attendu`);
-    assert.ok(c.includes(`<a class="visuel" href="${n.lien}" tabindex="-1"><img src="visuels/${n.nom}.jpg" alt="Visuel de présentation de ${n.titre}" width="900" height="900" loading="lazy" decoding="async"></a>`), `${n.titre} : lien du visuel ≠ lien du bouton ou balise inattendue`);
+    assert.ok(c.includes(`<a class="bouton plein petit" href="${n.lien}?depuis=eip">Ouvrir l'appli</a>`), `${n.titre} : bouton « Ouvrir l'appli » vers ${n.lien} attendu`);
+    assert.ok(c.includes(`<a class="visuel" href="${n.lien}?depuis=eip" tabindex="-1"><img src="visuels/${n.nom}.jpg" alt="Visuel de présentation de ${n.titre}" width="900" height="900" loading="lazy" decoding="async"></a>`), `${n.titre} : lien du visuel ≠ lien du bouton ou balise inattendue`);
   }
 });
 
@@ -83,5 +84,22 @@ test('N6 — aucun bandeau Partenaires recherchés sur les 4 nouvelles cartes', 
     const c = carte(n.titre);
     assert.ok(!c.includes('bandeau-partenaires'), `${n.titre} : bandeau présent`);
     assert.ok(!c.includes('Partenaires recherchés'), `${n.titre} : mention « Partenaires recherchés » présente`);
+  }
+});
+
+// 25/12/2026 — marque de provenance : lien du visuel = lien du bouton, avec depuis=eip une seule fois (décision de Pierre, accord du pilote)
+test('N7 — les 12 cartes : lien du visuel identique au bouton, depuis=eip une seule fois', () => {
+  const toutes = cartes();
+  assert.equal(toutes.length, 12);
+  for (const c of toutes) {
+    const titre = titreDe(c);
+    const visuel = c.match(/<a class="visuel" href="([^"]*)"/);
+    const bouton = c.match(/<a class="bouton[^"]*" href="([^"]*)"/);
+    assert.ok(visuel && bouton, `${titre} : lien du visuel ou du bouton introuvable`);
+    assert.equal(visuel[1], bouton[1], `${titre} : lien du visuel ≠ lien du bouton`);
+    assert.equal((bouton[1].match(/depuis=eip/g) || []).length, 1, `${titre} : depuis=eip attendu une seule fois`);
+    assert.ok(/[?&]depuis=eip$/.test(bouton[1]), `${titre} : l'adresse doit se terminer par ?depuis=eip ou &depuis=eip`);
+    const avant = bouton[1].replace(/[?&]depuis=eip$/, '');
+    assert.equal(bouton[1], avant + (avant.includes('?') ? '&' : '?') + 'depuis=eip', `${titre} : séparateur incorrect`);
   }
 });

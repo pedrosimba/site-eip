@@ -32,8 +32,9 @@ test('R3 — marché « Éducation · Belgique »', () => {
   assert.ok(carte(TITRE).includes('<p class="marche">Éducation · Belgique</p>'), 'révision : marché');
 });
 
+// 25/12/2026 — ajout de ?depuis=eip (bouton Retour à l'accueil EIP), accord du pilote
 test('R4 — bouton « Essayer la démo » vers https://eipdecision.be/squad-maths-ceb/web/', () => {
-  assert.ok(carte(TITRE).includes('<a class="bouton plein petit" href="https://eipdecision.be/squad-maths-ceb/web/">Essayer la démo</a>'), 'révision : bouton');
+  assert.ok(carte(TITRE).includes('<a class="bouton plein petit" href="https://eipdecision.be/squad-maths-ceb/web/?depuis=eip">Essayer la démo</a>'), 'révision : bouton');
 });
 
 test('R5 — plus de « En préparation » ni de « Être prévenu » ; l\'appli payante n\'est jamais liée', () => {

@@ -36,10 +36,11 @@ test('P2 — la carte CCAPP utilise logos/ccapp.svg ; ccapp.png absent de l\'acc
   assert.ok(!html().includes('ccapp.png'), 'index.html contient « ccapp.png »');
 });
 
+// 25/12/2026 — ajout de ?depuis=eip (bouton Retour à l'accueil EIP), accord du pilote
 test('P3 — carte Gustavita Coach : démo en ligne et bouton vers /gustavita/', () => {
   const g = carte('Gustavita Coach');
   assert.ok(g.includes('<span class="badge en-ligne">Démo en ligne</span>'), 'Gustavita : badge');
-  assert.ok(g.includes('<a class="bouton plein petit" href="https://eipdecision.be/gustavita/">Essayer la démo</a>'), 'Gustavita : bouton');
+  assert.ok(g.includes('<a class="bouton plein petit" href="https://eipdecision.be/gustavita/?depuis=eip">Essayer la démo</a>'), 'Gustavita : bouton');
   assert.ok(!html().includes('/gustavita/app'), 'index.html contient « /gustavita/app »');
 });
 

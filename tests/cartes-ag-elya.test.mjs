@@ -69,8 +69,9 @@ test('G3 — badge « En ligne » (même classe que « Démo en ligne »)', () =
   for (const c of NOUVELLES) assert.ok(carte(c).includes(`<span class="badge en-ligne">${c.badge}</span>`), `${c.titre} : badge`);
 });
 
+// 25/12/2026 — ajout de ?depuis=eip (bouton Retour à l'accueil EIP), accord du pilote
 test('G4 — bouton et adresse de chaque carte', () => {
-  for (const c of NOUVELLES) assert.ok(carte(c).includes(`<a class="bouton plein petit" href="${c.lien}">${c.bouton}</a>`), `${c.titre} : bouton`);
+  for (const c of NOUVELLES) assert.ok(carte(c).includes(`<a class="bouton plein petit" href="${c.lien}?depuis=eip">${c.bouton}</a>`), `${c.titre} : bouton`);
 });
 
 test('G5 — visuel, logo et fond de vignette (même structure que la carte Virées)', () => {

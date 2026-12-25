@@ -95,13 +95,14 @@ test('A4 — badges des démos', () => {
 
 // 30/10/2026 : titre passé de « 2 … et 3 … » à « 3 … et 2 … » : la carte Afrivita Diaspora a désormais une démo.
 // 31/10/2026 : titre passé à « 4 … et 1 … » : la carte Gustavita Coach a désormais une démo (décision de Pierre, accord du pilote)
+// 25/12/2026 — ajout de ?depuis=eip (bouton Retour à l'accueil EIP), accord du pilote
 test('A5 — 5 liens « Essayer la démo » et aucun lien « Être prévenu »', () => { // 02/11/2026 : carte révision en ligne (décision de Pierre, accord du pilote)
   const tous = liens(html());
   const essayer = tous.filter((l) => l.texte === 'Essayer la démo').map((l) => l.href);
   // 30/10/2026 : Afrivita (Cameroun) → /afrivita/cameroun/ ; Afrivita Diaspora → /afrivita/ (décisions de Pierre).
   // 31/10/2026 : 4e lien, Gustavita Coach → /gustavita/ (décision de Pierre, accord du pilote)
   // 24/11/2026 : cartes classées de la plus récente à la plus ancienne (décision de Pierre, accord du pilote).
-  assert.deepEqual(essayer, ['https://eipdecision.be/gustavita/', 'https://eipdecision.be/afrivita/', 'https://eipdecision.be/afrivita/cameroun/', 'https://eipdecision.be/ccapp/', 'https://eipdecision.be/squad-maths-ceb/web/']); // 02/11/2026 : carte révision en ligne (décision de Pierre, accord du pilote)
+  assert.deepEqual(essayer, ['https://eipdecision.be/gustavita/?depuis=eip', 'https://eipdecision.be/afrivita/?depuis=eip', 'https://eipdecision.be/afrivita/cameroun/?depuis=eip', 'https://eipdecision.be/ccapp/?depuis=eip', 'https://eipdecision.be/squad-maths-ceb/web/?depuis=eip']); // 02/11/2026 : carte révision en ligne (décision de Pierre, accord du pilote)
   const prevenu = tous.filter((l) => l.texte === 'Être prévenu').map((l) => l.href);
   // 30/10/2026 : un « Être prévenu » de moins (celui d'Afrivita Diaspora).
   // 31/10/2026 : encore un de moins (celui de Gustavita Coach) ; reste celui de l'appli de révision (décision de Pierre, accord du pilote)
@@ -110,6 +111,7 @@ test('A5 — 5 liens « Essayer la démo » et aucun lien « Être prévenu »',
 
 // 30/10/2026 : nouveau test — chaque carte Afrivita, carte par carte (titre, marché, badge, bouton, lien).
 // Afrivita Diaspora a la même présentation que la carte CCAPP (badge « en-ligne », bouton « plein petit »).
+// 25/12/2026 — ajout de ?depuis=eip (bouton Retour à l'accueil EIP), accord du pilote
 test('A9 — cartes Afrivita et Afrivita Diaspora', () => {
   const cartes = [...html().matchAll(/<article class="carte">([\s\S]*?)<\/article>/g)].map((m) => m[1]);
   const carte = (titre) => {
@@ -119,12 +121,12 @@ test('A9 — cartes Afrivita et Afrivita Diaspora', () => {
   };
   const cameroun = carte('Afrivita');
   assert.ok(cameroun.includes('<p class="marche">Bien-être · Cameroun</p>'), 'Afrivita : marché');
-  assert.ok(cameroun.includes('href="https://eipdecision.be/afrivita/cameroun/"'), 'Afrivita : lien');
+  assert.ok(cameroun.includes('href="https://eipdecision.be/afrivita/cameroun/?depuis=eip"'), 'Afrivita : lien');
 
   const diaspora = carte('Afrivita Diaspora');
   assert.ok(diaspora.includes('<p class="marche">Bien-être · Europe</p>'), 'Diaspora : marché');
   assert.ok(diaspora.includes('<span class="badge en-ligne">Démo en ligne</span>'), 'Diaspora : badge');
-  assert.ok(diaspora.includes('<a class="bouton plein petit" href="https://eipdecision.be/afrivita/">Essayer la démo</a>'), 'Diaspora : bouton');
+  assert.ok(diaspora.includes('<a class="bouton plein petit" href="https://eipdecision.be/afrivita/?depuis=eip">Essayer la démo</a>'), 'Diaspora : bouton');
   assert.equal(normaliser(diaspora.match(/<p class="texte">([\s\S]*?)<\/p>/)[1]),
     'Tu vis en Europe ? Offre Afrivita à un membre de ta famille au Cameroun, ou prends-le pour toi. 29,90 € pour un an. Les autres pays d\'Afrique suivront.',
     'Diaspora : texte exact');
