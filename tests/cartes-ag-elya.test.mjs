@@ -86,12 +86,13 @@ test('G5 — visuel, logo et fond de vignette (même structure que la carte Vir�
 });
 
 // 24/11/2026 : cartes classées de la plus récente à la plus ancienne (décision de Pierre, accord du pilote).
+// 25/12/2026 — passage à 12 cartes, 4 nouvelles cartes en tête : décompte et rangs décalés de 4, rien d'autre ne change (modification non prévue par le pilote, à valider)
 test('G6 — Elya, Anti-Gaspi du Coin et Virées - Mons en tête, puis #partenaires après la dernière carte', () => {
   const toutes = cartes();
-  assert.equal(toutes.length, 8, 'huit cartes attendues');
-  assert.ok(toutes[0].includes(`<h3 class="titre">${ELYA.titre}</h3>`), '1re carte : Elya');
-  assert.ok(toutes[1].includes(`<h3 class="titre">${AG.titre}</h3>`), '2e carte : Anti-Gaspi du Coin');
-  assert.ok(toutes[2].includes('<h3 class="titre">Virées&nbsp;- Mons</h3>'), '3e carte : Virées');
+  assert.equal(toutes.length, 12, 'douze cartes attendues');
+  assert.ok(toutes[4].includes(`<h3 class="titre">${ELYA.titre}</h3>`), '5e carte : Elya');
+  assert.ok(toutes[5].includes(`<h3 class="titre">${AG.titre}</h3>`), '6e carte : Anti-Gaspi du Coin');
+  assert.ok(toutes[6].includes('<h3 class="titre">Virées&nbsp;- Mons</h3>'), '7e carte : Virées');
   const source = html();
   const finCarte = source.lastIndexOf('</article>');
   const partenaires = source.indexOf('<section id="partenaires"');
@@ -152,8 +153,9 @@ test('G11 — toujours exactement 5 « Démo en ligne » et 5 « Essayer la dém
 });
 
 // 24/11/2026 : cartes classées de la plus récente à la plus ancienne (décision de Pierre, accord du pilote).
-test('G12 — ordre des 8 cartes, de la plus récente à la plus ancienne', () => {
-  const ordre = ['Elya', 'Anti-Gaspi du Coin', 'Virées&nbsp;- Mons', 'Gustavita Coach', 'Afrivita Diaspora', 'Afrivita', 'CCAPP', 'Squad Révision Maths&nbsp;CEB'];
+// 25/12/2026 — passage à 12 cartes, 4 nouvelles cartes en tête : décompte et rangs décalés de 4, rien d'autre ne change (modification non prévue par le pilote, à valider)
+test('G12 — ordre des 12 cartes, de la plus récente à la plus ancienne', () => {
+  const ordre = ['Vigio', 'Kiffo', 'Louez Malin', 'RDV Bons Plans', 'Elya', 'Anti-Gaspi du Coin', 'Virées&nbsp;- Mons', 'Gustavita Coach', 'Afrivita Diaspora', 'Afrivita', 'CCAPP', 'Squad Révision Maths&nbsp;CEB'];
   const titres = cartes().map((x) => x.match(/<h3 class="titre">([^<]*)<\/h3>/)[1]);
   assert.deepEqual(titres, ordre);
   const source = html();

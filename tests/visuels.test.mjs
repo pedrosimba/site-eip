@@ -18,6 +18,11 @@ const CARTES = [
   // 24/11/2026 : cartes Anti-Gaspi et Elya ajoutées après Virées (accord du pilote).
   ['Anti-Gaspi du Coin', 'anti-gaspi'],
   ['Elya', 'elya'],
+  // 25/12/2026 : 4 nouvelles cartes avant Elya (accord du pilote) ; CARTES étendue pour que S1-S4 les couvrent et que le décompte de S2 reste exact.
+  ['Vigio', 'vigio'],
+  ['Kiffo', 'kiffo'],
+  ['Louez Malin', 'louez-malin'],
+  ['RDV Bons Plans', 'rdv-bons-plans'],
 ];
 
 const carte = (titre) => {
@@ -91,8 +96,9 @@ test('S4 — chaque <img> est dans un lien identique au bouton de SA carte', () 
 
 // 12/11/2026 : visuel C validé par Pierre pour Afrivita Cameroun ; S5 vérifie désormais que les 6 cartes ont un visuel (accord du pilote).
 // 24/11/2026 : cartes Anti-Gaspi et Elya ajoutées après Virées (accord du pilote) → 8 cartes.
-test('S5 — les 8 cartes produits ont chacune un visuel', () => {
-  assert.equal(CARTES.length, 8, 'il doit y avoir 8 cartes produits');
+// 25/12/2026 — passage à 12 cartes (Vigio, Kiffo, Louez Malin, RDV Bons Plans), accord du pilote
+test('S5 — les 12 cartes produits ont chacune un visuel', () => {
+  assert.equal(CARTES.length, 12, 'il doit y avoir 12 cartes produits');
   for (const [titre] of CARTES) {
     assert.ok(vignette(carte(titre)).includes('visuels/'), `${titre} : aucun visuel dans la vignette`);
   }
