@@ -43,12 +43,14 @@ test('V5 — bouton « Ouvrir l\'appli » vers https://eipdecision.be/virees/', 
 
 // 24/11/2026 : cartes classées de la plus récente à la plus ancienne (décision de Pierre, accord du pilote).
 // 25/12/2026 — passage à 12 cartes, 4 nouvelles cartes en tête : décompte et rangs décalés de 4, rien d'autre ne change (modification non prévue par le pilote, à valider)
+// 30/12/2026 — passage à 14 cartes (Portamalin, AllergenCheck), accord du pilote
+// 30/12/2026 — passage à 14 cartes, Portamalin et AllergenCheck en tête (décision de Pierre) : décompte et rangs décalés de 2, rien d'autre ne change (accord écrit du pilote)
 test('V6 — la carte Virées est précédée d\'Anti-Gaspi du Coin et suivie de Gustavita Coach', () => {
   const toutes = cartes();
-  assert.equal(toutes.length, 12, 'douze cartes attendues');
-  assert.ok(toutes[5].includes('<h3 class="titre">Anti-Gaspi du Coin</h3>'), 'Anti-Gaspi du Coin doit précéder Virées');
-  assert.ok(toutes[6].includes(`<h3 class="titre">${TITRE}</h3>`), 'Virées doit être la 7e carte');
-  assert.ok(toutes[7].includes('<h3 class="titre">Gustavita Coach</h3>'), 'Gustavita Coach doit suivre Virées');
+  assert.equal(toutes.length, 14, 'quatorze cartes attendues');
+  assert.ok(toutes[7].includes('<h3 class="titre">Anti-Gaspi du Coin</h3>'), 'Anti-Gaspi du Coin doit précéder Virées');
+  assert.ok(toutes[8].includes(`<h3 class="titre">${TITRE}</h3>`), 'Virées doit être la 9e carte');
+  assert.ok(toutes[9].includes('<h3 class="titre">Gustavita Coach</h3>'), 'Gustavita Coach doit suivre Virées');
   const source = html();
   const finCarte = source.lastIndexOf('</article>');
   const partenaires = source.indexOf('<section id="partenaires"');

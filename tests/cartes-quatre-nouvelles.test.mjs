@@ -10,7 +10,7 @@ const html = () => readFileSync(join(RACINE, 'index.html'), 'utf8');
 const cartes = () => [...html().matchAll(/<article class="carte">([\s\S]*?)<\/article>/g)].map((m) => m[1]);
 const titreDe = (c) => c.match(/<h3 class="titre">([\s\S]*?)<\/h3>/)[1].replace(/&nbsp;/g, ' ');
 
-const ORDRE = ['Vigio', 'Kiffo', 'Louez Malin', 'RDV Bons Plans', 'Elya', 'Anti-Gaspi du Coin', 'Virées - Mons', 'Gustavita Coach', 'Afrivita Diaspora', 'Afrivita', 'CCAPP', 'Squad Révision Maths CEB'];
+const ORDRE = ['Portamalin', 'AllergenCheck', 'Vigio', 'Kiffo', 'Louez Malin', 'RDV Bons Plans', 'Elya', 'Anti-Gaspi du Coin', 'Virées - Mons', 'Gustavita Coach', 'Afrivita Diaspora', 'Afrivita', 'CCAPP', 'Squad Révision Maths CEB'];
 
 // Couleurs prises dans le CSS de chaque appli : vigio/public/style.css:2, kiffo/public/styles.css:5, louez-malin/public/styles.css:6, rdv-bons-plans/src/serveur/public/style.css:4.
 const NOUVELLES = [
@@ -37,7 +37,9 @@ const dimensionsJpeg = (buf) => {
   throw new Error('SOF introuvable');
 };
 
-test('N1 — 12 cartes dans l\'ordre : les 4 nouvelles avant Elya', () => {
+// 30/12/2026 — passage à 14 cartes (Portamalin, AllergenCheck), accord du pilote
+// 30/12/2026 — passage à 14 cartes, Portamalin et AllergenCheck en tête (décision de Pierre) : décompte et rangs décalés de 2, rien d'autre ne change (accord écrit du pilote)
+test('N1 — 14 cartes dans l\'ordre : Portamalin, AllergenCheck, puis les 4 du 25/12 avant Elya', () => {
   assert.deepEqual(cartes().map(titreDe), ORDRE);
 });
 
@@ -88,9 +90,11 @@ test('N6 — aucun bandeau Partenaires recherchés sur les 4 nouvelles cartes', 
 });
 
 // 25/12/2026 — marque de provenance : lien du visuel = lien du bouton, avec depuis=eip une seule fois (décision de Pierre, accord du pilote)
-test('N7 — les 12 cartes : lien du visuel identique au bouton, depuis=eip une seule fois', () => {
+// 30/12/2026 — passage à 14 cartes (Portamalin, AllergenCheck), accord du pilote
+// 30/12/2026 — passage à 14 cartes, Portamalin et AllergenCheck en tête (décision de Pierre) : décompte et rangs décalés de 2, rien d'autre ne change (accord écrit du pilote)
+test('N7 — les 14 cartes : lien du visuel identique au bouton, depuis=eip une seule fois', () => {
   const toutes = cartes();
-  assert.equal(toutes.length, 12);
+  assert.equal(toutes.length, 14);
   for (const c of toutes) {
     const titre = titreDe(c);
     const visuel = c.match(/<a class="visuel" href="([^"]*)"/);

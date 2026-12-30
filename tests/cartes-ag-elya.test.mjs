@@ -88,12 +88,14 @@ test('G5 — visuel, logo et fond de vignette (même structure que la carte Vir�
 
 // 24/11/2026 : cartes classées de la plus récente à la plus ancienne (décision de Pierre, accord du pilote).
 // 25/12/2026 — passage à 12 cartes, 4 nouvelles cartes en tête : décompte et rangs décalés de 4, rien d'autre ne change (modification non prévue par le pilote, à valider)
+// 30/12/2026 — passage à 14 cartes (Portamalin, AllergenCheck), accord du pilote
+// 30/12/2026 — passage à 14 cartes, Portamalin et AllergenCheck en tête (décision de Pierre) : décompte et rangs décalés de 2, rien d'autre ne change (accord écrit du pilote)
 test('G6 — Elya, Anti-Gaspi du Coin et Virées - Mons en tête, puis #partenaires après la dernière carte', () => {
   const toutes = cartes();
-  assert.equal(toutes.length, 12, 'douze cartes attendues');
-  assert.ok(toutes[4].includes(`<h3 class="titre">${ELYA.titre}</h3>`), '5e carte : Elya');
-  assert.ok(toutes[5].includes(`<h3 class="titre">${AG.titre}</h3>`), '6e carte : Anti-Gaspi du Coin');
-  assert.ok(toutes[6].includes('<h3 class="titre">Virées&nbsp;- Mons</h3>'), '7e carte : Virées');
+  assert.equal(toutes.length, 14, 'quatorze cartes attendues');
+  assert.ok(toutes[6].includes(`<h3 class="titre">${ELYA.titre}</h3>`), '7e carte : Elya');
+  assert.ok(toutes[7].includes(`<h3 class="titre">${AG.titre}</h3>`), '8e carte : Anti-Gaspi du Coin');
+  assert.ok(toutes[8].includes('<h3 class="titre">Virées&nbsp;- Mons</h3>'), '9e carte : Virées');
   const source = html();
   const finCarte = source.lastIndexOf('</article>');
   const partenaires = source.indexOf('<section id="partenaires"');
@@ -155,8 +157,10 @@ test('G11 — toujours exactement 5 « Démo en ligne » et 5 « Essayer la dém
 
 // 24/11/2026 : cartes classées de la plus récente à la plus ancienne (décision de Pierre, accord du pilote).
 // 25/12/2026 — passage à 12 cartes, 4 nouvelles cartes en tête : décompte et rangs décalés de 4, rien d'autre ne change (modification non prévue par le pilote, à valider)
-test('G12 — ordre des 12 cartes, de la plus récente à la plus ancienne', () => {
-  const ordre = ['Vigio', 'Kiffo', 'Louez Malin', 'RDV Bons Plans', 'Elya', 'Anti-Gaspi du Coin', 'Virées&nbsp;- Mons', 'Gustavita Coach', 'Afrivita Diaspora', 'Afrivita', 'CCAPP', 'Squad Révision Maths&nbsp;CEB'];
+// 30/12/2026 — passage à 14 cartes (Portamalin, AllergenCheck), accord du pilote
+// 30/12/2026 — passage à 14 cartes, Portamalin et AllergenCheck en tête (décision de Pierre) : décompte et rangs décalés de 2, rien d'autre ne change (accord écrit du pilote)
+test('G12 — ordre des 14 cartes, de la plus récente à la plus ancienne', () => {
+  const ordre = ['Portamalin', 'AllergenCheck', 'Vigio', 'Kiffo', 'Louez Malin', 'RDV Bons Plans', 'Elya', 'Anti-Gaspi du Coin', 'Virées&nbsp;- Mons', 'Gustavita Coach', 'Afrivita Diaspora', 'Afrivita', 'CCAPP', 'Squad Révision Maths&nbsp;CEB'];
   const titres = cartes().map((x) => x.match(/<h3 class="titre">([^<]*)<\/h3>/)[1]);
   assert.deepEqual(titres, ordre);
   const source = html();

@@ -23,6 +23,10 @@ const CARTES = [
   ['Kiffo', 'kiffo'],
   ['Louez Malin', 'louez-malin'],
   ['RDV Bons Plans', 'rdv-bons-plans'],
+  // 30/12/2026 — passage à 14 cartes (Portamalin, AllergenCheck), accord du pilote
+  // 30/12/2026 : Portamalin et AllergenCheck (décision de Pierre, accord écrit du pilote)
+  ['Portamalin', 'portamalin'],
+  ['AllergenCheck', 'allergencheck'],
 ];
 
 const carte = (titre) => {
@@ -97,8 +101,10 @@ test('S4 — chaque <img> est dans un lien identique au bouton de SA carte', () 
 // 12/11/2026 : visuel C validé par Pierre pour Afrivita Cameroun ; S5 vérifie désormais que les 6 cartes ont un visuel (accord du pilote).
 // 24/11/2026 : cartes Anti-Gaspi et Elya ajoutées après Virées (accord du pilote) → 8 cartes.
 // 25/12/2026 — passage à 12 cartes (Vigio, Kiffo, Louez Malin, RDV Bons Plans), accord du pilote
-test('S5 — les 12 cartes produits ont chacune un visuel', () => {
-  assert.equal(CARTES.length, 12, 'il doit y avoir 12 cartes produits');
+// 30/12/2026 — passage à 14 cartes (Portamalin, AllergenCheck), accord du pilote
+// 30/12/2026 — passage à 14 cartes, Portamalin et AllergenCheck en tête (décision de Pierre) : décompte et rangs décalés de 2, rien d'autre ne change (accord écrit du pilote)
+test('S5 — les 14 cartes produits ont chacune un visuel', () => {
+  assert.equal(CARTES.length, 14, 'il doit y avoir 14 cartes produits');
   for (const [titre] of CARTES) {
     assert.ok(vignette(carte(titre)).includes('visuels/'), `${titre} : aucun visuel dans la vignette`);
   }
