@@ -11,7 +11,8 @@ test('AC1 — AllergenCheck est la deuxième carte, en ligne, sans bandeau parte
   const c = cartes()[1];
   assert.ok(c.includes('<h3 class="titre">AllergenCheck</h3>'));
   assert.ok(c.includes('<span class="badge en-ligne">En ligne</span>'));
-  assert.ok(!c.includes('ACartenaires recherchés'));
+  // 30/12/2026 — correction d'une faute de frappe, accord du pilote
+  assert.ok(!c.includes('Partenaires recherchés'));
 });
 test('AC2 — textes exacts', () => {
   const c = cartes()[1];
